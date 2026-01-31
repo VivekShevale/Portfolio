@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vivek Shevale | AI & Systems Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Space Grotesk", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              "neon-green": "#00ff41",
+              "dark-bg": "#050505",
+              "panel-bg": "#0a0a0a",
+            },
+            animation: {
+              marquee: "marquee 25s linear infinite",
+              "fade-in-up": "fadeInUp 0.8s ease-out forwards",
+              "slide-up": "slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+            },
+            keyframes: {
+              marquee: {
+                "0%": { transform: "translateX(0%)" },
+                "100%": { transform: "translateX(-100%)" },
+              },
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              slideUp: {
+                "0%": { transform: "translateY(100%)" },
+                "100%": { transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #050505;
+        color: #e0e0e0;
+        cursor: none;
+        overflow-x: hidden;
+      }
+
+      /* Custom Cursor */
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 12px;
+        height: 12px;
+        background-color: #00ff41;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: difference;
+        transition:
+          width 0.2s,
+          height 0.2s;
+      }
+      #cursor.hovered {
+        width: 40px;
+        height: 40px;
+        background-color: transparent;
+        border: 2px solid #00ff41;
+      }
+
+      ::selection {
+        background: #00ff41;
+        color: #000;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1a1a1a;
+        border: 1px solid #00ff41;
+      }
+
+      .hover-trigger {
+        cursor: none;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-neon-green selection:text-black">
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed w-full z-50 top-0 left-0 px-6 py-6 flex justify-between items-center mix-blend-difference text-white border-b border-white/10 bg-black/50 backdrop-blur-md"
+    >
+      <a
+        href="#"
+        class="text-2xl font-mono font-bold tracking-tighter hover-trigger"
+        data-value="VS."
+        >VS.</a
+      >
+      <div class="hidden md:flex space-x-8 font-mono text-sm">
+        <a
+          href="#about"
+          class="hover:text-neon-green transition-colors hover-trigger"
+          >[01] About</a
+        >
+        <a
+          href="#skills"
+          class="hover:text-neon-green transition-colors hover-trigger"
+          >[02] Skills</a
+        >
+        <a
+          href="#projects"
+          class="hover:text-neon-green transition-colors hover-trigger"
+          >[03] Projects</a
+        >
+        <a
+          href="#contact"
+          class="hover:text-neon-green transition-colors hover-trigger"
+          >[04] Contact</a
+        >
+      </div>
+      <button class="md:hidden text-white hover-trigger">
+        <i data-lucide="menu"></i>
+      </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="relative min-h-screen flex flex-col justify-center px-6 md:px-20 pt-20"
+    >
+      <!-- Background Grid -->
+      <div
+        class="absolute inset-0 z-0 opacity-20 pointer-events-none"
+        style="
+          background-image:
+            linear-gradient(#1a1a1a 1px, transparent 1px),
+            linear-gradient(90deg, #1a1a1a 1px, transparent 1px);
+          background-size: 40px 40px;
+        "
+      ></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full">
+        <!-- Initializer Text -->
+        <div
+          class="mb-4 font-mono text-neon-green opacity-0 animate-fade-in-up"
+          style="animation-delay: 0.2s"
+        >
+          > SYSTEM.INIT(VIVEK_SHEVALE)...
+        </div>
+
+        <!-- Main Headline -->
+        <h1
+          class="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tighter mb-6"
+        >
+          <!-- Wrapper for overflow clip -->
+          <div class="overflow-hidden pb-2">
+            <span
+              class="block scramble-text hover-trigger translate-y-full animate-slide-up"
+              style="animation-delay: 0.4s"
+              >VIVEK</span
+            >
+          </div>
+          <div class="overflow-hidden pb-2">
+            <span
+              class="block scramble-text hover-trigger translate-y-full text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-600 animate-slide-up"
+              style="animation-delay: 0.6s"
+              >SHEVALE</span
+            >
+          </div>
+        </h1>
+
+        <!-- Sub Content -->
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mt-8 border-t border-white/20 pt-8 opacity-0 animate-fade-in-up"
+          style="animation-delay: 0.8s"
+        >
+          <div class="max-w-xl">
+            <p
+              class="text-gray-400 text-lg md:text-xl font-light leading-relaxed"
+            >
+              Computer Science (AIML) Student. <br />
+              Building
+              <span class="text-neon-green font-medium">Autonomous Agents</span
+              >, <span class="text-neon-green font-medium">AI Systems</span>,
+              and
+              <span class="text-neon-green font-medium"
+                >Full Stack Applications</span
+              >.
+            </p>
+          </div>
+
+          <div class="mt-8 md:mt-0 flex gap-6">
+            <a
+              href="https://github.com/ShevaleVivek"
+              target="_blank"
+              class="hover:text-neon-green transition-colors hover-trigger"
+              ><i data-lucide="github"></i
+            ></a>
+            <a
+              href="#"
+              class="hover:text-neon-green transition-colors hover-trigger"
+              ><i data-lucide="linkedin"></i
+            ></a>
+            <a
+              href="mailto:thisis.vivekshevale@gmail.com"
+              class="hover:text-neon-green transition-colors hover-trigger"
+              ><i data-lucide="mail"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Marquee Section -->
+    <div
+      class="py-10 border-y border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden rotate-1 scale-105 z-20 relative"
+    >
+      <div class="flex whitespace-nowrap animate-marquee">
+        <span
+          class="text-6xl md:text-8xl font-display font-bold mx-8 text-transparent stroke-text"
+          style="-webkit-text-stroke: 1px rgba(255, 255, 255, 0.3)"
+          >CREATIVE DEVELOPMENT</span
+        >
+        <span
+          class="text-6xl md:text-8xl font-display font-bold mx-8 text-neon-lime"
+          >AI/ML</span
+        >
+        <span
+          class="text-6xl md:text-8xl font-display font-bold mx-8 text-transparent stroke-text"
+          style="-webkit-text-stroke: 1px rgba(255, 255, 255, 0.3)"
+          >AI EXPERIMENTS</span
+        >
+        <span
+          class="text-6xl md:text-8xl font-display font-bold mx-8 text-white"
+          >AGENTIC ARCHITECTURE</span
+        >
+        <span
+          class="text-6xl md:text-8xl font-display font-bold mx-8 text-transparent stroke-text"
+          style="-webkit-text-stroke: 1px rgba(255, 255, 255, 0.3)"
+          >ML WORKFLOWS</span
+        >
+        <span
+          class="text-6xl md:text-8xl font-display font-bold mx-8 text-neon-lime"
+          >FULL STACK</span
+        >
+      </div>
+    </div>
+
+    <!-- About / Education Section -->
+    <section
+      id="about"
+      class="py-24 px-6 md:px-20 bg-panel-bg border-y border-white/5"
+    >
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+        <div>
+          <h2
+            class="text-4xl md:text-5xl font-bold mb-8 flex items-center gap-4"
+          >
+            <span class="text-neon-green font-mono text-2xl">01.</span>
+            Education
+          </h2>
+          <div class="space-y-8">
+            <!-- Edu Item -->
+            <div
+              class="group relative pl-8 border-l border-white/20 hover:border-neon-green transition-colors duration-300"
+            >
+              <div
+                class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-white group-hover:bg-neon-green transition-colors"
+              ></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h3 class="text-xl font-bold">B.Tech CSE (AIML)</h3>
+                <span class="font-mono text-neon-green text-sm">Ongoing</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-2">
+                New L.J. Institute of Engineering and Technology
+              </p>
+              <p class="font-mono text-xs text-gray-500">CGPA: 9.50</p>
+            </div>
+
+            <!-- Edu Item -->
+            <div
+              class="group relative pl-8 border-l border-white/20 hover:border-neon-green transition-colors duration-300"
+            >
+              <div
+                class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-white group-hover:bg-neon-green transition-colors"
+              ></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h3 class="text-xl font-bold">XII (GSEB)</h3>
+                <span class="font-mono text-gray-500 text-sm">2023</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-2">Kameshwar Vidhya Mandir</p>
+              <p class="font-mono text-xs text-gray-500">Score: 89.04%</p>
+            </div>
+
+            <!-- Edu Item -->
+            <div
+              class="group relative pl-8 border-l border-white/20 hover:border-neon-green transition-colors duration-300"
+            >
+              <div
+                class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-white group-hover:bg-neon-green transition-colors"
+              ></div>
+              <div class="flex justify-between items-baseline mb-1">
+                <h3 class="text-xl font-bold">X (GSEB)</h3>
+                <span class="font-mono text-gray-500 text-sm">2021</span>
+              </div>
+              <p class="text-gray-400 text-sm mb-2">
+                Shiv Ashish Mangal Vidyalaya
+              </p>
+              <p class="font-mono text-xs text-gray-500">Score: 97.91%</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-center">
+          <div
+            class="bg-black/50 border border-white/10 p-8 rounded-sm font-mono text-sm leading-relaxed text-gray-300 shadow-2xl"
+          >
+            <div class="flex gap-2 mb-4">
+              <div class="w-3 h-3 rounded-full bg-red-500"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+            <p class="mb-4">
+              <span class="text-neon-green">vivek@dev:~$</span> cat about.txt
+            </p>
+            <p class="mb-4">
+              I am a developer passionate about Artificial Intelligence and
+              System Architecture. My focus is on creating autonomous agents
+              that solve real-world problems, from AI-driven workflow automation
+              to self-healing backend systems.
+            </p>
+            <p class="mb-4">
+              <span class="text-neon-green">vivek@dev:~$</span> ls achievements/
+            </p>
+            <ul class="list-disc list-inside mb-4 text-gray-400">
+              <li>2nd Place - HackForCareer Hackathon</li>
+              <li>Active Competitive Coder (LeetCode)</li>
+            </ul>
+            <p>
+              <span class="text-neon-green">vivek@dev:~$</span>
+              <span class="animate-pulse">_</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 md:px-20 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <h2
+          class="text-4xl md:text-5xl font-bold mb-16 flex items-center gap-4"
+        >
+          <span class="text-neon-green font-mono text-2xl">02.</span> Tech
+          Arsenal
+        </h2>
+
+        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            Python
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            C / C++
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            JavaScript
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            LangChain & LangGraph
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            LLM & RAG
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            PyTorch
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            React & Node.js
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            MongoDB / PostgreSQL
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            Docker
+          </div>
+          <div
+            class="skill-tag px-6 py-3 border border-white/20 rounded-full hover:bg-neon-green hover:text-black hover:border-neon-green transition-all duration-300 font-mono text-sm cursor-default hover-trigger"
+          >
+            Git & GitHub
+          </div>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div
+            class="p-6 border border-white/5 bg-white/5 rounded-lg hover:border-neon-green/50 transition-colors"
+          >
+            <i
+              data-lucide="brain-circuit"
+              class="w-8 h-8 mx-auto mb-4 text-neon-green"
+            ></i>
+            <h3 class="font-bold mb-2">AI & Agents</h3>
+            <p class="text-xs text-gray-400">
+              LangGraph, LangChain, LLM Integration, Autonomous Systems
+            </p>
+          </div>
+          <div
+            class="p-6 border border-white/5 bg-white/5 rounded-lg hover:border-neon-green/50 transition-colors"
+          >
+            <i
+              data-lucide="code-2"
+              class="w-8 h-8 mx-auto mb-4 text-neon-green"
+            ></i>
+            <h3 class="font-bold mb-2">Core Development</h3>
+            <p class="text-xs text-gray-400">
+              Python, C++, RESTful APIs, Database Architecture
+            </p>
+          </div>
+          <div
+            class="p-6 border border-white/5 bg-white/5 rounded-lg hover:border-neon-green/50 transition-colors"
+          >
+            <i
+              data-lucide="layout"
+              class="w-8 h-8 mx-auto mb-4 text-neon-green"
+            ></i>
+            <h3 class="font-bold mb-2">Full Stack</h3>
+            <p class="text-xs text-gray-400">
+              React, Node.js, Express, MongoDB, Cloudinary
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 md:px-20 bg-black relative">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
+        >
+          <h2 class="text-4xl md:text-5xl font-bold flex items-center gap-4">
+            <span class="text-neon-green font-mono text-2xl">03.</span> Featured
+            Projects
+          </h2>
+
+          <div class="flex gap-4 font-mono text-xs md:text-sm flex-wrap">
+            <button
+              class="filter-btn text-neon-green border-b border-neon-green pb-1"
+              data-filter="all"
+            >
+              ALL
+            </button>
+            <button
+              class="filter-btn text-gray-500 hover:text-white transition-colors pb-1"
+              data-filter="ai"
+            >
+              AI/ML
+            </button>
+            <button
+              class="filter-btn text-gray-500 hover:text-white transition-colors pb-1"
+              data-filter="systems"
+            >
+              SYSTEMS
+            </button>
+            <button
+              class="filter-btn text-gray-500 hover:text-white transition-colors pb-1"
+              data-filter="fullstack"
+            >
+              FULLSTACK
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-12">
+          <!-- Project 1: AI Studio -->
+          <div
+            class="project-card group relative border border-white/10 bg-panel-bg hover:border-neon-green/50 transition-all duration-500 overflow-hidden"
+            data-category="ai"
+          >
+            <div
+              class="absolute top-0 right-0 p-4 font-mono text-xs text-neon-green/50 group-hover:text-neon-green transition-colors"
+            >
+              AI_STUDIO_V1.0
+            </div>
+            <div
+              class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+            >
+              <div class="order-2 md:order-1">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >PYTHON</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >REACT</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >LANGCHAIN</span
+                  >
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 group-hover:text-neon-green transition-colors scramble-text hover-trigger"
+                >
+                  Multi Agent AI Studio
+                </h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                  A collaborative environment for AI agents. Features autonomous
+                  agents (Idea, Critic, Refiner, Presenter) that generate,
+                  critique, and refine outputs. Supports multi-LLM APIs and
+                  export to PDF/HTML.
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> CODE
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> LIVE
+                  </a>
+                </div>
+              </div>
+              <div
+                class="order-1 md:order-2 aspect-video bg-gray-900 rounded overflow-hidden relative group-hover:shadow-[0_0_30px_rgba(0,255,65,0.1)] transition-shadow"
+              >
+                <div
+                  class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity duration-500 mix-blend-luminosity"
+                ></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i
+                    data-lucide="bot"
+                    class="w-16 h-16 text-white/20 group-hover:text-neon-green/50 transition-colors duration-500"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Recovery Agent -->
+          <div
+            class="project-card group relative border border-white/10 bg-panel-bg hover:border-neon-green/50 transition-all duration-500 overflow-hidden"
+            data-category="systems"
+          >
+            <div
+              class="absolute top-0 right-0 p-4 font-mono text-xs text-neon-green/50 group-hover:text-neon-green transition-colors"
+            >
+              LIB_SYS_V2.0
+            </div>
+            <div
+              class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+            >
+              <div
+                class="order-1 aspect-video bg-gray-900 rounded overflow-hidden relative group-hover:shadow-[0_0_30px_rgba(0,255,65,0.1)] transition-shadow"
+              >
+                <div
+                  class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1558494949-ef526b004297?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity duration-500 mix-blend-luminosity"
+                ></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i
+                    data-lucide="cpu"
+                    class="w-16 h-16 text-white/20 group-hover:text-neon-green/50 transition-colors duration-500"
+                  ></i>
+                </div>
+              </div>
+              <div class="order-2">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >PYTHON</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >FLASK</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >SYSTEMS</span
+                  >
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 group-hover:text-neon-green transition-colors scramble-text hover-trigger"
+                >
+                  Autonomous Recovery Agent
+                </h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                  An intelligent Python library for self-healing systems.
+                  Automatically restarts services, reconnects databases with
+                  exponential backoff, cleans disk resources, and throttles
+                  traffic under overload.
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> CODE
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="package" class="w-4 h-4"></i> PYPI
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: ML Workflow -->
+          <div
+            class="project-card group relative border border-white/10 bg-panel-bg hover:border-neon-green/50 transition-all duration-500 overflow-hidden"
+            data-category="ai"
+          >
+            <div
+              class="absolute top-0 right-0 p-4 font-mono text-xs text-neon-green/50 group-hover:text-neon-green transition-colors"
+            >
+              AUTO_ML_V1.0
+            </div>
+            <div
+              class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+            >
+              <div class="order-2 md:order-1">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >LANGGRAPH</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >SCIKIT-LEARN</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >REACT</span
+                  >
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 group-hover:text-neon-green transition-colors scramble-text hover-trigger"
+                >
+                  AI-Driven ML Workflow
+                </h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                  No-code platform for autonomous data analysis. Upload datasets
+                  and let the agent handle preprocessing, model selection,
+                  training, and evaluation using a graph-based agent
+                  architecture.
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> CODE
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="video" class="w-4 h-4"></i> DEMO
+                  </a>
+                </div>
+              </div>
+              <div
+                class="order-1 md:order-2 aspect-video bg-gray-900 rounded overflow-hidden relative group-hover:shadow-[0_0_30px_rgba(0,255,65,0.1)] transition-shadow"
+              >
+                <div
+                  class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity duration-500 mix-blend-luminosity"
+                ></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i
+                    data-lucide="bar-chart-2"
+                    class="w-16 h-16 text-white/20 group-hover:text-neon-green/50 transition-colors duration-500"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: WanderLust -->
+          <div
+            class="project-card group relative border border-white/10 bg-panel-bg hover:border-neon-green/50 transition-all duration-500 overflow-hidden"
+            data-category="fullstack"
+          >
+            <div
+              class="absolute top-0 right-0 p-4 font-mono text-xs text-neon-green/50 group-hover:text-neon-green transition-colors"
+            >
+              WANDERLUST_V1.0
+            </div>
+            <div
+              class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+            >
+              <div
+                class="order-1 aspect-video bg-gray-900 rounded overflow-hidden relative group-hover:shadow-[0_0_30px_rgba(0,255,65,0.1)] transition-shadow"
+              >
+                <div
+                  class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity duration-500 mix-blend-luminosity"
+                ></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i
+                    data-lucide="map"
+                    class="w-16 h-16 text-white/20 group-hover:text-neon-green/50 transition-colors duration-500"
+                  ></i>
+                </div>
+              </div>
+              <div class="order-2">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >NODE.JS</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >EXPRESS</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >MONGODB</span
+                  >
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 group-hover:text-neon-green transition-colors scramble-text hover-trigger"
+                >
+                  WanderLust
+                </h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                  Travel accommodation platform with authentication, listings,
+                  reviews, and interactive maps. Features secure session-based
+                  authentication using Passport.js and MapTiler API integration
+                  for location mapping.
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> CODE
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> LIVE
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: LearnIt -->
+          <div
+            class="project-card group relative border border-white/10 bg-panel-bg hover:border-neon-green/50 transition-all duration-500 overflow-hidden"
+            data-category="fullstack"
+          >
+            <div
+              class="absolute top-0 right-0 p-4 font-mono text-xs text-neon-green/50 group-hover:text-neon-green transition-colors"
+            >
+              LEARNIT_V2.0
+            </div>
+            <div
+              class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+            >
+              <div class="order-2 md:order-1">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >REACT</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >REDUX</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >NODE.JS</span
+                  >
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 group-hover:text-neon-green transition-colors scramble-text hover-trigger"
+                >
+                  LearnIt
+                </h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                  Educational materials sharing platform with 100+ real-time
+                  active users. Features role-based access, JWT and Google OAuth
+                  authentication, admin dashboard for content moderation, and
+                  Cloudinary integration for optimized file storage.
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> CODE
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> LIVE
+                  </a>
+                </div>
+              </div>
+              <div
+                class="order-1 md:order-2 aspect-video bg-gray-900 rounded overflow-hidden relative group-hover:shadow-[0_0_30px_rgba(0,255,65,0.1)] transition-shadow"
+              >
+                <div
+                  class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity duration-500 mix-blend-luminosity"
+                ></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i
+                    data-lucide="book-open"
+                    class="w-16 h-16 text-white/20 group-hover:text-neon-green/50 transition-colors duration-500"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: Resume Builder -->
+          <div
+            class="project-card group relative border border-white/10 bg-panel-bg hover:border-neon-green/50 transition-all duration-500 overflow-hidden"
+            data-category="fullstack"
+          >
+            <div
+              class="absolute top-0 right-0 p-4 font-mono text-xs text-neon-green/50 group-hover:text-neon-green transition-colors"
+            >
+              RESUME_AI_V1.0
+            </div>
+            <div
+              class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+            >
+              <div
+                class="order-1 aspect-video bg-gray-900 rounded overflow-hidden relative group-hover:shadow-[0_0_30px_rgba(0,255,65,0.1)] transition-shadow"
+              >
+                <div
+                  class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity duration-500 mix-blend-luminosity"
+                ></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i
+                    data-lucide="file-text"
+                    class="w-16 h-16 text-white/20 group-hover:text-neon-green/50 transition-colors duration-500"
+                  ></i>
+                </div>
+              </div>
+              <div class="order-2">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >REACT</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >NODE.JS</span
+                  >
+                  <span
+                    class="px-2 py-1 bg-white/5 border border-white/10 text-[10px] font-mono rounded"
+                    >GEMINI AI</span
+                  >
+                </div>
+                <h3
+                  class="text-3xl font-bold mb-4 group-hover:text-neon-green transition-colors scramble-text hover-trigger"
+                >
+                  AI Resume Builder
+                </h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                  AI-powered resume generator with multiple templates and
+                  real-time preview. Integrated Gemini AI for professional
+                  summary generation and resume data extraction. Features
+                  multi-resume management and public sharing via unique URLs.
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="github" class="w-4 h-4"></i> CODE
+                  </a>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 text-sm font-mono hover:text-neon-green transition-colors hover-trigger"
+                  >
+                    <i data-lucide="external-link" class="w-4 h-4"></i> LIVE
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 md:px-20 relative overflow-hidden">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-neon-green/5 rounded-full blur-[100px] -z-10"
+      ></div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        <p class="text-neon-green font-mono mb-4">What's Next?</p>
+        <h2
+          class="text-5xl md:text-7xl font-bold mb-8 hover-trigger scramble-text"
+        >
+          GET IN TOUCH
+        </h2>
+        <p class="text-gray-400 text-lg mb-12 max-w-xl mx-auto">
+          I'm currently looking for new opportunities in AI and Software
+          Development. My inbox is always open for interesting projects or just
+          a friendly hello.
+        </p>
+
+        <a
+          href="mailto:thisis.vivekshevale@gmail.com"
+          class="inline-block px-10 py-4 border border-neon-green text-neon-green font-mono hover:bg-neon-green hover:text-black transition-all duration-300 hover-trigger mb-16"
+        >
+          Say Hello
+        </a>
+
+        <div
+          class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16 text-sm font-mono text-gray-500"
+        >
+          <div class="flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            thisis.vivekshevale@gmail.com
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            (+91) 7202014347
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="py-8 px-6 text-center border-t border-white/10 text-xs font-mono text-gray-600"
+    >
+      <p>DESIGNED & BUILT BY VIVEK SHEVALE</p>
+    </footer>
+
+    <script>
+      // Initialize Icons
+      lucide.createIcons();
+
+      // --- Custom Cursor Logic ---
+      const cursor = document.getElementById("cursor");
+      const hoverTriggers = document.querySelectorAll(".hover-trigger");
+
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+
+      hoverTriggers.forEach((trigger) => {
+        trigger.addEventListener("mouseenter", () =>
+          cursor.classList.add("hovered")
+        );
+        trigger.addEventListener("mouseleave", () =>
+          cursor.classList.remove("hovered")
+        );
+      });
+
+      // --- Text Scramble Effect ---
+      class TextScramble {
+        constructor(el) {
+          this.el = el;
+          this.chars = "!<>-_\\/[]{}—=+*^?#________";
+          this.update = this.update.bind(this);
+        }
+        setText(newText) {
+          const oldText = this.el.innerText;
+          const length = Math.max(oldText.length, newText.length);
+          const promise = new Promise((resolve) => (this.resolve = resolve));
+          this.queue = [];
+          for (let i = 0; i < length; i++) {
+            const from = oldText[i] || "";
+            const to = newText[i] || "";
+            const start = Math.floor(Math.random() * 40);
+            const end = start + Math.floor(Math.random() * 40);
+            this.queue.push({ from, to, start, end });
+          }
+          cancelAnimationFrame(this.frameRequest);
+          this.frame = 0;
+          this.update();
+          return promise;
+        }
+        update() {
+          let output = "";
+          let complete = 0;
+          for (let i = 0, n = this.queue.length; i < n; i++) {
+            let { from, to, start, end, char } = this.queue[i];
+            if (this.frame >= end) {
+              complete++;
+              output += to;
+            } else if (this.frame >= start) {
+              if (!char || Math.random() < 0.28) {
+                char = this.randomChar();
+                this.queue[i].char = char;
+              }
+              output += `<span class="text-neon-green">${char}</span>`;
+            } else {
+              output += from;
+            }
+          }
+          this.el.innerHTML = output;
+          if (complete === this.queue.length) {
+            this.resolve();
+          } else {
+            this.frameRequest = requestAnimationFrame(this.update);
+            this.frame++;
+          }
+        }
+        randomChar() {
+          return this.chars[Math.floor(Math.random() * this.chars.length)];
+        }
+      }
+
+      // Apply Scramble to elements
+      const scrambles = document.querySelectorAll(".scramble-text");
+      scrambles.forEach((el) => {
+        const fx = new TextScramble(el);
+        const originalText = el.innerText;
+
+        el.addEventListener("mouseenter", () => {
+          fx.setText(originalText);
+        });
+      });
+
+      // --- Project Filtering ---
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projects = document.querySelectorAll(".project-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove(
+              "text-neon-green",
+              "border-b",
+              "border-neon-green"
+            );
+            b.classList.add("text-gray-500");
+          });
+          btn.classList.remove("text-gray-500");
+          btn.classList.add("text-neon-green", "border-b", "border-neon-green");
+
+          const filterValue = btn.getAttribute("data-filter");
+
+          projects.forEach((project) => {
+            if (
+              filterValue === "all" ||
+              project.getAttribute("data-category") === filterValue
+            ) {
+              project.style.display = "block";
+              project.animate(
+                [
+                  { opacity: 0, transform: "translateY(20px)" },
+                  { opacity: 1, transform: "translateY(0)" },
+                ],
+                {
+                  duration: 400,
+                  easing: "ease-out",
+                }
+              );
+            } else {
+              project.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // --- Intersection Observer for Fade-ins ---
+      const observerOptions = {
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("opacity-100", "translate-y-0");
+            entry.target.classList.remove("opacity-0", "translate-y-10");
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll("section h2, .skill-tag, .project-card")
+        .forEach((el) => {
+          el.classList.add(
+            "transition-all",
+            "duration-700",
+            "opacity-0",
+            "translate-y-10"
+          );
+          observer.observe(el);
+        });
+    </script>
+  </body>
+</html>
